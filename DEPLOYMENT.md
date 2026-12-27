@@ -276,7 +276,7 @@ CREATE DATABASE sigmadb OWNER sigmauser;
 
 Your `DATABASE_URL` would be:
 ```
-postgresql://sigmauser:yourpassword@localhost:5432/sigmadb
+postgresql://USER:PASSWORD@localhost:5432/DATABASE_NAME
 ```
 
 ---
@@ -284,10 +284,10 @@ postgresql://sigmauser:yourpassword@localhost:5432/sigmadb
 ## 6. Post-Deployment Checklist
 
 - [ ] Verify `NEXTAUTH_URL` matches your actual public URL
-- [ ] Run `yarn prisma db push` to ensure the database schema is up to date
-- [ ] Run `yarn prisma db seed` if you want the demo content
-- [ ] Test login with the admin account (`admin@sigmaembedded.com` / `admin123`)
-- [ ] **Change the default admin password** immediately after first login
+- [ ] Run `npx prisma migrate deploy` to apply committed migrations
+- [ ] Run `npx prisma db seed` if you want the demo content
+- [ ] Test login with the demo account created from environment-provided seed values
+- [ ] Rotate demo credentials before sharing the deployment
 - [ ] Update placeholder links (Discord, YouTube, social media) in the admin panel or code
 - [ ] Set up SSL/HTTPS (required for secure auth cookies)
 - [ ] Configure a custom domain if applicable

@@ -44,9 +44,9 @@ A modern full-stack web application for the Sigma Embedded community — a platf
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- PostgreSQL database
-- Yarn package manager
+- Node.js 20+
+- PostgreSQL database such as Neon
+- npm package manager
 
 ### Environment Variables
 
@@ -54,6 +54,7 @@ Create a `.env` file in the project root with:
 
 ```env
 DATABASE_URL=postgresql://user:password@host:5432/dbname
+DIRECT_URL=postgresql://user:password@host:5432/dbname
 NEXTAUTH_SECRET=your-secret-key
 NEXTAUTH_URL=http://localhost:3000
 ```
@@ -62,27 +63,24 @@ NEXTAUTH_URL=http://localhost:3000
 
 ```bash
 # Install dependencies
-yarn install
+npm ci
 
 # Generate Prisma client
-yarn prisma generate
+npx prisma generate
 
-# Push database schema
-yarn prisma db push
+# Apply committed migrations
+npx prisma migrate deploy
 
 # Seed demo data
-yarn prisma db seed
+npx prisma db seed
 
 # Start development server
-yarn dev
+npm run dev
 ```
 
-### Demo Accounts
+### Demo data
 
-| Role  | Email                       | Password  |
-|-------|-----------------------------|-----------|
-| Admin | admin@sigmaembedded.com     | admin123  |
-| User  | user@sigmaembedded.com      | user123   |
+The seed script creates non-production demo users only when `DEMO_ADMIN_PASSWORD` and `DEMO_USER_PASSWORD` are supplied in the environment. Keep those values local or in a deployment secret store, then run `npx prisma db seed` manually against the intended database.
 
 ## Configurable Placeholders
 

@@ -6,27 +6,27 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('Seeding database...');
 
-  // Users
-  const adminPassword = await bcrypt.hash('johndoe123', 12);
-  const admin2Password = await bcrypt.hash('admin123', 12);
-  const userPassword = await bcrypt.hash('user123', 12);
+  // Demo users. Passwords must be supplied through the environment and are never stored in source control.
+  const adminEmail = process.env.DEMO_ADMIN_EMAIL ?? 'demo-admin@example.com';
+  const userEmail = process.env.DEMO_USER_EMAIL ?? 'demo-user@example.com';
+  const adminPasswordValue = process.env.DEMO_ADMIN_PASSWORD;
+  const userPasswordValue = process.env.DEMO_USER_PASSWORD;
+  if (!adminPasswordValue || !userPasswordValue) {
+    throw new Error('Set DEMO_ADMIN_PASSWORD and DEMO_USER_PASSWORD before running the demo seed.');
+  }
+  const adminPassword = await bcrypt.hash(adminPasswordValue, 12);
+  const userPassword = await bcrypt.hash(userPasswordValue, 12);
 
   const admin = await prisma.user.upsert({
-    where: { email: 'john@doe.com' },
+    where: { email: adminEmail },
     update: {},
-    create: { email: 'john@doe.com', name: 'John Doe', password: adminPassword, role: 'ADMIN' },
-  });
-
-  const admin2 = await prisma.user.upsert({
-    where: { email: 'admin@sigmaembedded.com' },
-    update: {},
-    create: { email: 'admin@sigmaembedded.com', name: 'Sigma Admin', password: admin2Password, role: 'ADMIN' },
+    create: { email: adminEmail, name: 'Demo Admin', password: adminPassword, role: 'ADMIN' },
   });
 
   const user = await prisma.user.upsert({
-    where: { email: 'user@sigmaembedded.com' },
+    where: { email: userEmail },
     update: {},
-    create: { email: 'user@sigmaembedded.com', name: 'Regular User', password: userPassword, role: 'USER' },
+    create: { email: userEmail, name: 'Demo User', password: userPassword, role: 'USER' },
   });
 
   console.log('Users seeded');
@@ -186,7 +186,7 @@ async function main() {
         content: p.content,
         featuredImage: p.featuredImage,
         categoryId: catId,
-        authorId: admin2.id,
+        authorId: admin.id,
         status: p.status,
         readingTime,
         tags: { connect: tagConnections },
